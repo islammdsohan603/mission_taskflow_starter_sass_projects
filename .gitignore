@@ -19,3 +19,5 @@ coverage/
 
 # Temporary Files
 commit-message.txt
+
+.drizzle/
