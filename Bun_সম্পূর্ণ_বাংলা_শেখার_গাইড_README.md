@@ -8,16 +8,16 @@
 
 1.  [Bun কী?](#১-bun-কী)
 2.  [JavaScript, Engine ও Runtime
-    কী?](#২-javascript-engine-ও-runtime-কী)
+কী?](#২-javascript-engine-ও-runtime-কী)
 3.  [Bun-এর প্রধান সুবিধা ও টুলস](#৩-bun-এর-প্রধান-সুবিধা-ও-টুলস)
 4.  [Bun বনাম Node.js](#৪-bun-বনাম-nodejs)
 5.  [একটি প্রজেক্টে Bun কীভাবে কাজ
-    করে?](#৫-একটি-প্রজেক্টে-bun-কীভাবে-কাজ-করে)
+করে?](#৫-একটি-প্রজেক্টে-bun-কীভাবে-কাজ-করে)
 6.  [Windows-এ Bun ইনস্টল](#৬-windows-এ-bun-ইনস্টল)
 7.  [প্রথম Bun প্রজেক্ট তৈরি](#৭-প্রথম-bun-প্রজেক্ট-তৈরি)
 8.  [আগের Node.js প্রজেক্টে Bun ব্যবহার](#৮-আগের-nodejs-প্রজেক্টে-bun-ব্যবহার)
 9.  [Bun দিয়ে Express + TypeScript API
-    তৈরি](#৯-bun-দিয়ে-express--typescript-api-তৈরি)
+তৈরি](#৯-bun-দিয়ে-express--typescript-api-তৈরি)
 10. [গুরুত্বপূর্ণ Bun Commands](#১০-গুরুত্বপূর্ণ-bun-commands)
 11. [package.json ও bun.lock বোঝা](#১১-packagejson-ও-bunlock-বোঝা)
 12. [Environment Variables](#১২-environment-variables)
@@ -26,13 +26,13 @@
 15. [TypeScript সম্পর্কে গুরুত্বপূর্ণ বিষয়](#১৫-typescript-সম্পর্কে-গুরুত্বপূর্ণ-বিষয়)
 16. [Compatibility ও সাধারণ সমস্যা](#১৬-compatibility-ও-সাধারণ-সমস্যা)
 17. [Security ও Production Best
-    Practices](#১৭-security-ও-production-best-practices)
+Practices](#১৭-security-ও-production-best-practices)
 18. [কখন Bun ব্যবহার করবে?](#১৮-কখন-bun-ব্যবহার-করবে)
 19. [অনুশীলনের কাজ](#১৯-অনুশীলনের-কাজ)
 20. [দ্রুত রিভিশন](#২০-দ্রুত-রিভিশন)
 21. [অফিশিয়াল রিসোর্স](#২১-অফিশিয়াল-রিসোর্স)
 
-------------------------------------------------------------------------
+---
 
 ## ১. Bun কী?
 
@@ -60,14 +60,16 @@ Bun-এর প্রধান অংশগুলো হলো:
 
 ধরো, তুমি একটি রেস্টুরেন্ট পরিচালনা করছ:
 
-  Programming Concept       রেস্টুরেন্টের উদাহরণ
-  ------------------------- -------------------------------------
-  JavaScript / TypeScript   রান্নার রেসিপি
-  Runtime                   যে রান্নাঘরে রান্না সম্পন্ন হয়
-  Package Manager           প্রয়োজনীয় উপকরণ সংগ্রহকারী
-  Dependencies              রান্নার উপকরণ
-  Test Runner               খাবারের মান যাচাইকারী
-  Bundler                   খাবার প্রস্তুত করে প্যাকেজ করার প্রক্রিয়া
+Programming Concept রেস্টুরেন্টের উদাহরণ
+
+---
+
+JavaScript / TypeScript রান্নার রেসিপি
+Runtime যে রান্নাঘরে রান্না সম্পন্ন হয়
+Package Manager প্রয়োজনীয় উপকরণ সংগ্রহকারী
+Dependencies রান্নার উপকরণ
+Test Runner খাবারের মান যাচাইকারী
+Bundler খাবার প্রস্তুত করে প্যাকেজ করার প্রক্রিয়া
 
 Bun একটি জায়গায় এই কাজগুলোর বেশ কয়েকটি সুবিধা দেয়।
 
@@ -82,9 +84,9 @@ Object, Promise, Class ইত্যাদি তৈরি করা যায়।
 
 উদাহরণ:
 
-``` js
-const message = "Hello from JavaScript!";
-console.log(message);
+```js
+const message = "Hello from JavaScript!"
+console.log(message)
 ```
 
 কিন্তু JavaScript Language নিজে থেকে সব Operating System বা Server-এর
@@ -123,7 +125,7 @@ Runtime হলো এমন একটি Environment যেখানে JavaScri
 
 **Node.js-এর সাধারণ Architecture:**
 
-``` text
+```text
 তোমার JavaScript / TypeScript Code
                 |
                 v
@@ -138,7 +140,7 @@ Runtime হলো এমন একটি Environment যেখানে JavaScri
 
 **Bun-এর সাধারণ Architecture:**
 
-``` text
+```text
 তোমার JavaScript / TypeScript Code
                 |
                 v
@@ -163,7 +165,7 @@ Error যাচাই করা এক বিষয় নয়।
 
 JavaScript ও TypeScript File চালানোর জন্য ব্যবহার হয়।
 
-``` bash
+```bash
 bun run src/index.ts
 bun run dev
 ```
@@ -172,7 +174,7 @@ bun run dev
 
 প্রজেক্টের Dependency Install, Update এবং Remove করতে ব্যবহার হয়।
 
-``` bash
+```bash
 bun install
 bun add express
 bun add -d typescript
@@ -183,7 +185,7 @@ bun remove express
 
 Automated Test চালানোর জন্য ব্যবহার হয়।
 
-``` bash
+```bash
 bun test
 ```
 
@@ -191,7 +193,7 @@ bun test
 
 Application-এর Source Code এবং Dependency Bundle করতে ব্যবহার হয়।
 
-``` bash
+```bash
 bun build ./src/index.ts --outdir ./dist
 ```
 
@@ -203,29 +205,32 @@ Documentation দেখবে।
 
 ## ৪. Bun বনাম Node.js
 
-  -----------------------------------------------------------------------
-  বিষয়                    Node.js                 Bun
-  ----------------------- ----------------------- -----------------------
-  JavaScript Engine       V8                      JavaScriptCore
+---
 
-  Runtime                 আছে                     আছে
+বিষয় Node.js Bun
 
-  TypeScript চালানো       সাধারণত আলাদা Tool বা   Built-in Transpilation
-                          Build Step প্রয়োজন হয়    
+---
 
-  Package Manager         সাধারণত npm ব্যবহার হয়   Bun Package Manager
+JavaScript Engine V8 JavaScriptCore
 
-  Test Runner             Node Test Runner বা     Built-in Bun Test
-                          External Tool           Runner
+Runtime আছে আছে
 
-  Bundler                 সাধারণত External Tool   Built-in Bun Bundler
+TypeScript চালানো সাধারণত আলাদা Tool বা Built-in Transpilation
+Build Step প্রয়োজন হয়
 
-  Node.js API             নিজস্ব Runtime           অনেক API Compatible,
-  Compatibility           Environment             তবে সম্পূর্ণ এক নয়
+Package Manager সাধারণত npm ব্যবহার হয় Bun Package Manager
 
-  Ecosystem               অনেক পরিণত ও বিস্তৃত      Node.js Ecosystem-এর বড়
-                                                  অংশের সঙ্গে Compatible
-  -----------------------------------------------------------------------
+Test Runner Node Test Runner বা Built-in Bun Test
+External Tool Runner
+
+Bundler সাধারণত External Tool Built-in Bun Bundler
+
+Node.js API নিজস্ব Runtime অনেক API Compatible,
+Compatibility Environment তবে সম্পূর্ণ এক নয়
+
+Ecosystem অনেক পরিণত ও বিস্তৃত Node.js Ecosystem-এর বড়
+অংশের সঙ্গে Compatible
+-----------------------------------------------------------------------
 
 ### Bun কি সবসময় Node.js-এর চেয়ে দ্রুত?
 
@@ -258,7 +263,7 @@ Node.js একটি পরিণত Runtime এবং এর Ecosystem অন�
 
 Project Structure:
 
-``` text
+```text
 my-api/
 ├── src/
 │   ├── app.ts
@@ -275,16 +280,18 @@ my-api/
 
 প্রতিটি File বা Folder-এর কাজ:
 
-  File / Folder     কাজ
-  ----------------- ------------------------------------------------
-  `src/`            Application-এর মূল Source Code
-  `tests/`          Automated Test File
-  `node_modules/`   ইনস্টল করা Package
-  `.env`            Environment Variable সংরক্ষণ
-  `.gitignore`      Git-এ কোন File Track হবে না তা নির্ধারণ
-  `package.json`    Project Information, Scripts ও Dependency
-  `bun.lock`        নির্দিষ্ট Dependency Version ও Resolution সংরক্ষণ
-  `tsconfig.json`   TypeScript Configuration
+File / Folder কাজ
+
+---
+
+`src/` Application-এর মূল Source Code
+`tests/` Automated Test File
+`node_modules/` ইনস্টল করা Package
+`.env` Environment Variable সংরক্ষণ
+`.gitignore` Git-এ কোন File Track হবে না তা নির্ধারণ
+`package.json` Project Information, Scripts ও Dependency
+`bun.lock` নির্দিষ্ট Dependency Version ও Resolution সংরক্ষণ
+`tsconfig.json` TypeScript Configuration
 
 ### `bun install` চালালে কী হয়?
 
@@ -309,7 +316,7 @@ my-api/
 
 ### Step 1 --- Installation
 
-``` powershell
+```powershell
 powershell -c "irm bun.sh/install.ps1 | iex"
 ```
 
@@ -317,13 +324,13 @@ powershell -c "irm bun.sh/install.ps1 | iex"
 
 Installation শেষ হলে Terminal বন্ধ করে আবার চালু করো।
 
-``` bash
+```bash
 bun --version
 ```
 
 ### Step 3 --- Help Command
 
-``` bash
+```bash
 bun --help
 ```
 
@@ -341,14 +348,14 @@ bun --help
 
 ### Step 1 --- Project Folder তৈরি
 
-``` bash
+```bash
 mkdir bun-learning
 cd bun-learning
 ```
 
 ### Step 2 --- Project Initialize
 
-``` bash
+```bash
 bun init
 ```
 
@@ -359,42 +366,42 @@ bun init
 
 `index.ts` নামে একটি File তৈরি করো।
 
-``` ts
-const name: string = "Sohan";
+```ts
+const name: string = "Sohan"
 
 function greet(user: string): string {
-  return `Hello, ${user}! Welcome to Bun.`;
+	return `Hello, ${user}! Welcome to Bun.`
 }
 
-console.log(greet(name));
+console.log(greet(name))
 ```
 
 ### Step 4 --- Code Execute
 
-``` bash
+```bash
 bun run index.ts
 ```
 
 এভাবেও চালাতে পারো:
 
-``` bash
+```bash
 bun index.ts
 ```
 
 ### Step 5 --- package.json-এ Script যোগ
 
-``` json
+```json
 {
-  "scripts": {
-    "dev": "bun --watch run index.ts",
-    "start": "bun run index.ts"
-  }
+	"scripts": {
+		"dev": "bun --watch run index.ts",
+		"start": "bun run index.ts"
+	}
 }
 ```
 
 এখন Development Mode চালু করতে:
 
-``` bash
+```bash
 bun run dev
 ```
 
@@ -408,7 +415,7 @@ Node.js Project-এর Package Management-এ ব্যবহার করা �
 
 ধরো, তোমার একটি Node.js Project আছে:
 
-``` text
+```text
 my-node-api/
 ├── src/
 ├── package.json
@@ -418,13 +425,13 @@ my-node-api/
 
 ### Step 1 --- Project Folder-এ প্রবেশ
 
-``` bash
+```bash
 cd my-node-api
 ```
 
 ### Step 2 --- Bun দিয়ে Dependency Install
 
-``` bash
+```bash
 bun install
 ```
 
@@ -435,19 +442,19 @@ Format-এ Dependency Resolution তৈরি করতে পারে।
 
 ধরো, `package.json`-এ রয়েছে:
 
-``` json
+```json
 {
-  "scripts": {
-    "dev": "tsx watch src/server.ts",
-    "build": "tsc",
-    "start": "node dist/server.js"
-  }
+	"scripts": {
+		"dev": "tsx watch src/server.ts",
+		"build": "tsc",
+		"start": "node dist/server.js"
+	}
 }
 ```
 
 এগুলো চালাতে পারো:
 
-``` bash
+```bash
 bun run dev
 bun run build
 bun run start
@@ -461,11 +468,11 @@ bun run start
 
 Bun Runtime দিয়ে Application চালাতে চাইলে Script-এ Bun ব্যবহার করতে হবে:
 
-``` json
+```json
 {
-  "scripts": {
-    "dev": "bun --watch src/server.ts"
-  }
+	"scripts": {
+		"dev": "bun --watch src/server.ts"
+	}
 }
 ```
 
@@ -477,7 +484,7 @@ Production-এ Runtime পরিবর্তনের আগে সম্পূ�
 
 ### Step 1 --- Project Initialize
 
-``` bash
+```bash
 mkdir bun-express-api
 cd bun-express-api
 bun init
@@ -485,7 +492,7 @@ bun init
 
 ### Step 2 --- Express Install
 
-``` bash
+```bash
 bun add express
 bun add -d @types/express typescript
 ```
@@ -494,63 +501,63 @@ bun add -d @types/express typescript
 
 `src/server.ts`:
 
-``` ts
-import express from "express";
+```ts
+import express from "express"
 
-const app = express();
+const app = express()
 
-app.use(express.json());
+app.use(express.json())
 
 app.get("/", (_req, res) => {
-  res.json({
-    success: true,
-    message: "Express API running with Bun!",
-  });
-});
+	res.json({
+		success: true,
+		message: "Express API running with Bun!",
+	})
+})
 
 app.get("/users/:id", (req, res) => {
-  res.json({
-    userId: req.params.id,
-  });
-});
+	res.json({
+		userId: req.params.id,
+	})
+})
 
-const PORT = Number(Bun.env.PORT) || 5000;
+const PORT = Number(Bun.env.PORT) || 5000
 
 app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
-});
+	console.log(`Server running at http://localhost:${PORT}`)
+})
 ```
 
 ### Step 4 --- package.json-এ Script যোগ
 
-``` json
+```json
 {
-  "scripts": {
-    "dev": "bun --watch src/server.ts",
-    "start": "bun run src/server.ts"
-  }
+	"scripts": {
+		"dev": "bun --watch src/server.ts",
+		"start": "bun run src/server.ts"
+	}
 }
 ```
 
 ### Step 5 --- Server চালু
 
-``` bash
+```bash
 bun run dev
 ```
 
 Browser বা API Client থেকে পরীক্ষা করো:
 
-``` text
+```text
 http://localhost:5000/
 http://localhost:5000/users/123
 ```
 
 প্রথম Endpoint-এর Expected Response:
 
-``` json
+```json
 {
-  "success": true,
-  "message": "Express API running with Bun!"
+	"success": true,
+	"message": "Express API running with Bun!"
 }
 ```
 
@@ -561,33 +568,35 @@ Security Headers, Rate Limiting এবং প্রয়োজন অনুযা�
 
 ## ১০. গুরুত্বপূর্ণ Bun Commands
 
-  --------------------------------------------------------------------------------------------------
-  কাজ                     npm Command                   Bun Command
-  ----------------------- ----------------------------- --------------------------------------------
-  Project Initialize      `npm init`                    `bun init`
+---
 
-  সব Package Install      `npm install`                 `bun install`
+কাজ npm Command Bun Command
 
-  Dependency Add          `npm install express`         `bun add express`
+---
 
-  Dev Dependency Add      `npm install -D typescript`   `bun add -d typescript`
+Project Initialize `npm init` `bun init`
 
-  Package Remove          `npm uninstall express`       `bun remove express`
+সব Package Install `npm install` `bun install`
 
-  Script Run              `npm run dev`                 `bun run dev`
+Dependency Add `npm install express` `bun add express`
 
-  Source File Run         `node index.js`               `bun run index.js`
+Dev Dependency Add `npm install -D typescript` `bun add -d typescript`
 
-  Test Run                Test Tool অনুযায়ী              `bun test`
+Package Remove `npm uninstall express` `bun remove express`
 
-  Package Binary Run      `npx cowsay hello`            `bunx cowsay hello`
+Script Run `npm run dev` `bun run dev`
 
-  Bundle Build            Bundler অনুযায়ী                `bun build ./src/index.ts --outdir ./dist`
-  --------------------------------------------------------------------------------------------------
+Source File Run `node index.js` `bun run index.js`
+
+Test Run Test Tool অনুযায়ী `bun test`
+
+Package Binary Run `npx cowsay hello` `bunx cowsay hello`
+
+## Bundle Build Bundler অনুযায়ী `bun build ./src/index.ts --outdir ./dist`
 
 আরও কিছু প্রয়োজনীয় Command:
 
-``` bash
+```bash
 bun --version
 bun --help
 bun install --frozen-lockfile
@@ -615,23 +624,23 @@ bun run
 
 উদাহরণ:
 
-``` json
+```json
 {
-  "name": "bun-learning",
-  "version": "1.0.0",
-  "type": "module",
-  "scripts": {
-    "dev": "bun --watch src/server.ts",
-    "start": "bun run src/server.ts",
-    "test": "bun test"
-  },
-  "dependencies": {
-    "express": "^5.0.0"
-  },
-  "devDependencies": {
-    "@types/express": "^5.0.0",
-    "typescript": "^5.0.0"
-  }
+	"name": "bun-learning",
+	"version": "1.0.0",
+	"type": "module",
+	"scripts": {
+		"dev": "bun --watch src/server.ts",
+		"start": "bun run src/server.ts",
+		"test": "bun test"
+	},
+	"dependencies": {
+		"express": "^5.0.0"
+	},
+	"devDependencies": {
+		"@types/express": "^5.0.0",
+		"typescript": "^5.0.0"
+	}
 }
 ```
 
@@ -652,7 +661,7 @@ bun run
 
 Lockfile অনুসারে Install করতে:
 
-``` bash
+```bash
 bun install --frozen-lockfile
 ```
 
@@ -673,7 +682,7 @@ Load করতে পারে।
 
 `.env` File:
 
-``` env
+```env
 PORT=5000
 DATABASE_URL=postgresql://user:password@localhost:5432/mydb
 JWT_SECRET=replace-with-a-long-random-secret
@@ -681,17 +690,17 @@ JWT_SECRET=replace-with-a-long-random-secret
 
 TypeScript থেকে Variable Access:
 
-``` ts
-const port = Bun.env.PORT;
-const databaseUrl = Bun.env.DATABASE_URL;
+```ts
+const port = Bun.env.PORT
+const databaseUrl = Bun.env.DATABASE_URL
 
-console.log(port);
+console.log(port)
 ```
 
 Compatible Code-এ `process.env` দিয়েও Access করা যায়:
 
-``` ts
-const port = process.env.PORT;
+```ts
+const port = process.env.PORT
 ```
 
 ### Security Rules
@@ -706,7 +715,7 @@ const port = process.env.PORT;
 
 `.gitignore`:
 
-``` gitignore
+```gitignore
 node_modules/
 .env
 .env.*
@@ -721,34 +730,34 @@ Bun-এর Built-in Test Runner রয়েছে। এর API অনেকটা
 
 প্রথমে `math.ts` তৈরি করো:
 
-``` ts
+```ts
 export function add(a: number, b: number): number {
-  return a + b;
+	return a + b
 }
 ```
 
 এরপর `math.test.ts` তৈরি করো:
 
-``` ts
-import { describe, expect, test } from "bun:test";
-import { add } from "./math";
+```ts
+import { describe, expect, test } from "bun:test"
+import { add } from "./math"
 
 describe("add()", () => {
-  test("adds two numbers", () => {
-    expect(add(2, 3)).toBe(5);
-  });
-});
+	test("adds two numbers", () => {
+		expect(add(2, 3)).toBe(5)
+	})
+})
 ```
 
 Test চালাতে:
 
-``` bash
+```bash
 bun test
 ```
 
 Watch Mode:
 
-``` bash
+```bash
 bun test --watch
 ```
 
@@ -764,21 +773,23 @@ Bundler একাধিক Module এবং Dependency একত্র করে
 
 উদাহরণ:
 
-``` bash
+```bash
 bun build ./src/server.ts --outdir ./dist
 ```
 
 ### তিনটি বিষয় আলাদা করে বুঝবে
 
-  ---------------------------------------------------------------------------------------------
-  কাজ                     Command                                       উদ্দেশ্য
-  ----------------------- --------------------------------------------- -----------------------
-  Source Code Run         `bun run src/server.ts`                       Application চালানো
+---
 
-  Bundling                `bun build ./src/server.ts --outdir ./dist`   Code Bundle তৈরি
+কাজ Command উদ্দেশ্য
 
-  Type Checking           `tsc --noEmit`                                Type Error যাচাই
-  ---------------------------------------------------------------------------------------------
+---
+
+Source Code Run `bun run src/server.ts` Application চালানো
+
+Bundling `bun build ./src/server.ts --outdir ./dist` Code Bundle তৈরি
+
+## Type Checking `tsc --noEmit` Type Error যাচাই
 
 **মনে রাখবে:** Bundling এবং Type Checking একই কাজ নয়।
 
@@ -791,8 +802,8 @@ Bun TypeScript Code Execute করতে পারে। কিন্তু এ�
 
 উদাহরণ:
 
-``` ts
-const age: number = "twenty";
+```ts
+const age: number = "twenty"
 ```
 
 এখানে `age`-এর Type `number`, কিন্তু Value দেওয়া হয়েছে String।
@@ -807,29 +818,29 @@ const age: number = "twenty";
 
 প্রথমে TypeScript Install করো:
 
-``` bash
+```bash
 bun add -d typescript
 ```
 
 এরপর Type Check:
 
-``` bash
+```bash
 bunx tsc --noEmit
 ```
 
 `package.json`-এ Script যোগ করতে পারো:
 
-``` json
+```json
 {
-  "scripts": {
-    "typecheck": "tsc --noEmit"
-  }
+	"scripts": {
+		"typecheck": "tsc --noEmit"
+	}
 }
 ```
 
 এখন চালাও:
 
-``` bash
+```bash
 bun run typecheck
 ```
 
@@ -871,9 +882,9 @@ Bun নিরাপত্তার কারণে কিছু Dependency Lifec
 
 উদাহরণ:
 
-``` json
+```json
 {
-  "trustedDependencies": ["some-native-package"]
+	"trustedDependencies": ["some-native-package"]
 }
 ```
 
@@ -883,7 +894,7 @@ Bun নিরাপত্তার কারণে কিছু Dependency Lifec
 
 চালাও:
 
-``` bash
+```bash
 bunx tsc --noEmit
 ```
 
@@ -927,7 +938,7 @@ Deployment-এর ওপর।
 
 ### CI Installation-এর সাধারণ উদাহরণ
 
-``` bash
+```bash
 bun install --frozen-lockfile
 bun run typecheck
 bun test
@@ -1001,37 +1012,40 @@ Bun শেখার জন্য Node.js বাদ দেওয়ার প্র�
 
 ## ২০. দ্রুত রিভিশন
 
-  -----------------------------------------------------------------------
-  প্রশ্ন                                উত্তর
-  ----------------------------------- -----------------------------------
-  Bun কী?                             JavaScript ও TypeScript-এর
-                                      All-in-One Toolkit
+---
 
-  Bun কি Programming Language?        না
+প্রশ্ন উত্তর
 
-  Bun কি Runtime?                     হ্যাঁ
+---
 
-  Bun কোন Engine ব্যবহার করে?          JavaScriptCore
+Bun কী? JavaScript ও TypeScript-এর
+All-in-One Toolkit
 
-  Node.js কোন Engine ব্যবহার করে?      V8
+Bun কি Programming Language? না
 
-  Bun কি TypeScript চালাতে পারে?      হ্যাঁ, Built-in Transpilation-এর
-                                      মাধ্যমে
+Bun কি Runtime? হ্যাঁ
 
-  TypeScript Type Checking কি নিশ্চিত? না
+Bun কোন Engine ব্যবহার করে? JavaScriptCore
 
-  Bun কি npm Package Install করতে     হ্যাঁ
-  পারে?                               
+Node.js কোন Engine ব্যবহার করে? V8
 
-  Bun কি Express চালাতে পারে?         হ্যাঁ, Compatibility সাপেক্ষে
+Bun কি TypeScript চালাতে পারে? হ্যাঁ, Built-in Transpilation-এর
+মাধ্যমে
 
-  `bun.lock` কী?                      Bun-এর Dependency Lockfile
+TypeScript Type Checking কি নিশ্চিত? না
 
-  Bun ব্যবহার করলেই API Secure হয়?     না
+Bun কি npm Package Install করতে হ্যাঁ
+পারে?
 
-  সব Node.js Project কি Bun-এ Migrate না
-  করতে হবে?                           
-  -----------------------------------------------------------------------
+Bun কি Express চালাতে পারে? হ্যাঁ, Compatibility সাপেক্ষে
+
+`bun.lock` কী? Bun-এর Dependency Lockfile
+
+Bun ব্যবহার করলেই API Secure হয়? না
+
+সব Node.js Project কি Bun-এ Migrate না
+করতে হবে?  
+-----------------------------------------------------------------------
 
 ## ২১. অফিসিয়াল রিসোর্স
 
@@ -1045,9 +1059,9 @@ Bun শেখার জন্য Node.js বাদ দেওয়ার প্র�
 -   [Bun --- Test Runner](https://bun.com/docs/test)
 -   [Bun --- Bundler](https://bun.com/docs/bundler)
 -   [Bun --- Node.js
-    Compatibility](https://bun.com/docs/runtime/nodejs-apis)
+Compatibility](https://bun.com/docs/runtime/nodejs-apis)
 
-------------------------------------------------------------------------
+---
 
 ## শেষ কথা
 
