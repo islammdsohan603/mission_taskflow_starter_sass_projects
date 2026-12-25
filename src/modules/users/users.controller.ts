@@ -48,3 +48,31 @@ export const getUserById = async (req: Request, res: Response) => {
 		data: users,
 	})
 }
+
+export const deleteUsers = async (req: Request, res: Response) => {
+	const id = Number(req.params.id)
+
+	if (!Number.isInteger(id) || id <= 0) {
+		res.status(400).json({
+			success: false,
+			message: "Invalid user ID",
+		})
+		return
+	}
+
+	const user = userService.deleteUser(id)
+
+	if (!user) {
+		res.status(404).json({
+			success: false,
+			message: "User not found",
+		})
+		return
+	}
+
+	res.status(200).json({
+		success: true,
+		message: "User deleted successfully",
+		data: user,
+	})
+}

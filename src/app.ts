@@ -1,10 +1,9 @@
 import cookieParser from "cookie-parser"
 import cors from "cors"
-import { eq } from "drizzle-orm"
+
 import express, { type Request, type Response } from "express"
-import { db } from "./db"
-import { usersTable } from "./db/schema/users"
-import * as userController from "./modules/users//users.controller"
+
+import { userRouter } from "./modules/users/users.route"
 
 export const app = express()
 
@@ -26,60 +25,5 @@ app.get("/", (_req: Request, res: Response) => {
 	})
 })
 
-// get all users data
-app.get("/api/users", async (_req: Request, res: Response) => {
-	const users = await db.select().from(usersTable)
-	res.status(200).json({
-		success: true,
-		message: "users get successfully",
-		data: users,
-	})
-})
-
-// create a new users
-
-app.post("/api/users", async (req: Request, res: Response) => {
-	const [users] = await db.insert(usersTable).values(req.body).returning()
-	res.status(201).json({
-		success: true,
-		message: "User Create succeessfull",
-		data: users,
-	})
-})
-
-// get single users data
-
-app.get("/api/users/:id", userController.getUserById)
-
-// Delete a single user
-
-app.delete("/api/users/:id", async (req: Request, res: Response) => {
-	const id = Number(req.params.id)
-
-	if (!Number.isInteger(id) || id <= 0) {
-		res.status(400).json({
-			success: false,
-			message: "Invalid user ID",
-		})
-		return
-	}
-
-	const [user] = await db
-		.delete(usersTable)
-		.where(eq(usersTable.id, id))
-		.returning()
-
-	if (!user) {
-		res.status(404).json({
-			success: false,
-			message: "User not found",
-		})
-		return
-	}
-
-	res.status(200).json({
-		success: true,
-		message: "User deleted successfully",
-		data: user,
-	})
-})
+//   users data
+app.use("/api/users", userRouter)

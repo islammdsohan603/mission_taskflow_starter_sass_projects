@@ -19,3 +19,14 @@ export const createUser = async (payload: NewUser) => {
 	const user = await userRepository.create(payload)
 	return { ok: true as const, data: user }
 }
+
+export const deleteUser = async (id: number) => {
+	const existingUser = await userRepository.remove(id)
+
+	if (!existingUser) {
+		return { ok: false as const, error: "User not Found in DataBase" }
+	}
+
+	const user = await userRepository.remove(id)
+	return { ok: true as const, data: user }
+}
