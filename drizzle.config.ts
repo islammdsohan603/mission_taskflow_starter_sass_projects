@@ -1,20 +1,19 @@
+import "dotenv/config"
 
-import "dotenv/config";
+import { defineConfig } from "drizzle-kit"
 
-import { defineConfig } from "drizzle-kit";
-
-const databaseUrl = process.env.DATABASE_URL;
+const databaseUrl = process.env.DATABASE_URL
 
 if (!databaseUrl) {
-  throw new Error("DATABASE_URL is missing from .env file");
+	throw new Error("DATABASE_URL is missing from .env file")
 }
 
 export default defineConfig({
-  out: "./drizzle",
-  schema: "./src/db/schema",
-  dialect: "postgresql",
+	out: "./drizzle",
+	schema: "./src/db/schema",
+	dialect: "postgresql",
 
-  dbCredentials: {
-    url: databaseUrl,
-  },
-});
+	dbCredentials: {
+		url: databaseUrl,
+	},
+})
