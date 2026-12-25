@@ -1,6 +1,8 @@
 import cookieParser from "cookie-parser"
 import cors from "cors"
 import express, { type Request, type Response } from "express"
+import { db } from "./db"
+import { usersTable } from "./db/schema/users"
 
 export const app = express()
 
@@ -14,7 +16,7 @@ app.use(cookieParser())
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
 
-app.get("/", (req: Request, res: Response) => {
+app.get("/", (_req: Request, res: Response) => {
 	res.status(200).json({
 		success: true,
 		message: "Welcome to Taskflow API",
@@ -22,3 +24,17 @@ app.get("/", (req: Request, res: Response) => {
 	})
 	
 })
+
+
+app.get("/api/users",async(_req:Request,res:Response)=>{
+
+	const users=await db.select().from(usersTable)
+	res.status(200).json({
+		success:true,
+		message:"users get successfully",
+		data:users
+	})
+
+})
+
+
