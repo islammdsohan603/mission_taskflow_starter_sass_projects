@@ -4,6 +4,7 @@ import { eq } from "drizzle-orm"
 import express, { type Request, type Response } from "express"
 import { db } from "./db"
 import { usersTable } from "./db/schema/users"
+import * as userController from "./modules/users//users.controller"
 
 export const app = express()
 
@@ -48,28 +49,7 @@ app.post("/api/users", async (req: Request, res: Response) => {
 
 // get single users data
 
-app.get("/api/users/:id", async (req: Request, res: Response) => {
-	const id = Number(req.params.id)
-	const [users] = await db
-		.select()
-		.from(usersTable)
-		.where(eq(usersTable.id, id))
-
-	if (!users) {
-		res.status(404).json({
-			success: false,
-			message: "User not found",
-		})
-
-		return
-	}
-
-	res.status(201).json({
-		success: true,
-		message: "single user get successfully",
-		data: users,
-	})
-})
+app.get("/api/users/:id", userController.getUserById)
 
 // Delete a single user
 
