@@ -70,3 +70,36 @@ app.get("/api/users/:id", async (req: Request, res: Response) => {
 		data: users,
 	})
 })
+
+// Delete a single user
+
+app.delete("/api/users/:id", async (req: Request, res: Response) => {
+	const id = Number(req.params.id)
+
+	if (!Number.isInteger(id) || id <= 0) {
+		res.status(400).json({
+			success: false,
+			message: "Invalid user ID",
+		})
+		return
+	}
+
+	const [user] = await db
+		.delete(usersTable)
+		.where(eq(usersTable.id, id))
+		.returning()
+
+	if (!user) {
+		res.status(404).json({
+			success: false,
+			message: "User not found",
+		})
+		return
+	}
+
+	res.status(200).json({
+		success: true,
+		message: "User deleted successfully",
+		data: user,
+	})
+})
