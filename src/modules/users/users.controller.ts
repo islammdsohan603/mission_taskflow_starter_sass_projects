@@ -54,12 +54,11 @@ export const getUserById = async (req: Request, res: Response) => {
 	try {
 		const id = Number(req.params.id)
 
-		if (id === null) {
-			res.status(400).json({
+		if (!Number.isInteger(id) || id <= 0) {
+			return res.status(400).json({
 				success: false,
 				message: "Invalid user ID",
 			})
-			return
 		}
 
 		const user = await userService.getUserById(id)
@@ -69,7 +68,6 @@ export const getUserById = async (req: Request, res: Response) => {
 				success: false,
 				message: "User not found",
 			})
-			return
 		}
 
 		res.status(200).json({
@@ -92,12 +90,11 @@ export const deleteUsers = async (req: Request, res: Response) => {
 	try {
 		const id = Number(req.params.id)
 
-		if (id === null) {
-			res.status(400).json({
+		if (!Number.isInteger(id) || id <= 0) {
+			return res.status(400).json({
 				success: false,
 				message: "Invalid user ID",
 			})
-			return
 		}
 
 		const result = await userService.deleteUser(id)
@@ -130,12 +127,11 @@ export const updateUsers = async (req: Request, res: Response) => {
 	try {
 		const id = Number(req.params.id)
 
-		if (id === null) {
-			res.status(400).json({
+		if (!Number.isInteger(id) || id <= 0) {
+			return res.status(400).json({
 				success: false,
 				message: "Invalid user ID",
 			})
-			return
 		}
 
 		const result = await userService.updateUser(id, req.body)
