@@ -1,5 +1,5 @@
 import type { Request, Response } from "express"
-
+import { sendResponse } from "../../utils/sendResponse"
 import * as userService from "./users.servies"
 
 // Create user
@@ -8,24 +8,27 @@ export const createUsers = async (req: Request, res: Response) => {
 		const result = await userService.createUser(req.body)
 
 		if (!result.ok) {
-			res.status(409).json({
+			sendResponse(res, {
+				statusCode: 409,
 				success: false,
-				message: result.error,
+				message: "User Confict",
 			})
 			return
 		}
 
-		res.status(201).json({
+		sendResponse(res, {
+			statusCode: 200,
 			success: true,
-			message: "User created successfully",
-			data: result.data,
+			message: "User Create Successfully",
+			data: result,
 		})
 	} catch (error) {
 		console.error(error)
 
-		res.status(500).json({
+		sendResponse(res, {
+			statusCode: 500,
 			success: false,
-			message: "Internal server error",
+			message: "Internal Server Error",
 		})
 	}
 }
@@ -35,7 +38,8 @@ export const getAllusers = async (_req: Request, res: Response) => {
 	try {
 		const users = await userService.getAllUsers()
 
-		res.status(200).json({
+		sendResponse(res, {
+			statusCode: 200,
 			success: true,
 			message: "Users retrieved successfully",
 			data: users,
@@ -43,9 +47,10 @@ export const getAllusers = async (_req: Request, res: Response) => {
 	} catch (error) {
 		console.error(error)
 
-		res.status(500).json({
+		sendResponse(res, {
+			statusCode: 500,
 			success: false,
-			message: "Internal server error",
+			message: "Internal Server Error",
 		})
 	}
 }
@@ -56,32 +61,39 @@ export const getUserById = async (req: Request, res: Response) => {
 		const id = Number(req.params.id)
 
 		if (!Number.isInteger(id) || id <= 0) {
-			return res.status(400).json({
+			sendResponse(res, {
+				statusCode: 404,
 				success: false,
-				message: "Invalid user ID",
+				message: "User id not Found",
 			})
+
+			return
 		}
 
 		const user = await userService.getUserById(id)
 
 		if (!user) {
-			res.status(404).json({
+			sendResponse(res, {
+				statusCode: 404,
 				success: false,
-				message: "User not found",
+				message: "User not Found",
 			})
+
+			return
 		}
 
-		res.status(200).json({
+		sendResponse(res, {
+			statusCode: 200,
 			success: true,
 			message: "User retrieved successfully",
-			data: user,
 		})
 	} catch (error) {
 		console.error(error)
 
-		res.status(500).json({
+		sendResponse(res, {
+			statusCode: 500,
 			success: false,
-			message: "Internal server error",
+			message: "Internal Server Error",
 		})
 	}
 }
@@ -92,33 +104,37 @@ export const deleteUsers = async (req: Request, res: Response) => {
 		const id = Number(req.params.id)
 
 		if (!Number.isInteger(id) || id <= 0) {
-			return res.status(400).json({
+			sendResponse(res, {
+				statusCode: 404,
 				success: false,
 				message: "Invalid user ID",
 			})
+			return
 		}
 
 		const result = await userService.deleteUser(id)
 
 		if (!result.ok) {
-			res.status(404).json({
+			sendResponse(res, {
+				statusCode: 404,
 				success: false,
-				message: result.error,
+				message: "User Not Found",
 			})
 			return
 		}
 
-		res.status(200).json({
+		sendResponse(res, {
+			statusCode: 200,
 			success: true,
 			message: "User deleted successfully",
-			data: result.data,
 		})
 	} catch (error) {
 		console.error(error)
 
-		res.status(500).json({
+		sendResponse(res, {
+			statusCode: 500,
 			success: false,
-			message: "Internal server error",
+			message: "Internal Server Error",
 		})
 	}
 }
