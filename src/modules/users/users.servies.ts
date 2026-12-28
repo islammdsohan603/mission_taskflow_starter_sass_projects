@@ -1,5 +1,8 @@
 import * as userRepository from "./user.repository"
-import type { CreateUserInputType } from "./users.validation"
+import type {
+	CreateUserInputType,
+	updateUserInputType,
+} from "./users.validation"
 
 // Get all users
 export const getAllUsers = () => {
@@ -50,10 +53,7 @@ export const deleteUser = async (id: number) => {
 }
 
 // Update user
-export const updateUser = async (
-	id: number,
-	payload: Partial<CreateUserInputType>,
-) => {
+export const updateUser = async (id: number, payload: updateUserInputType) => {
 	// Check existing user
 	const existing = await userRepository.findById(id)
 

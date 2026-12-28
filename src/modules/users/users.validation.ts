@@ -13,4 +13,12 @@ export const createUserSchema = z.object({
 	email: z.email({ error: "must be valid email " }).max(255).toLowerCase(),
 })
 
+export const updateUserSchema = createUserSchema
+	.exactPartial()
+	.refine((data) => Object.keys(data).length > 0, {
+		error: "Send at least one felids to update",
+	})
+
 export type CreateUserInputType = z.infer<typeof createUserSchema>
+
+export type updateUserInputType = z.infer<typeof updateUserSchema>
