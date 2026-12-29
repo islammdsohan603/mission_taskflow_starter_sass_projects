@@ -5,6 +5,9 @@
 		"types": ["node"],
 		"outDir": "./dist",
 		"rootDir": ".",
+		"paths": {
+			"@/*": ["./src/*"]
+		},
 
 		"strict": true,
 		"noUncheckedIndexedAccess": true,

@@ -1,6 +1,6 @@
 import type { Request, Response } from "express"
-import { sendResponse } from "../../utils/sendResponse"
-import * as userService from "./users.servies"
+import * as userService from "@/modules/users/users.servies"
+import { sendResponse } from "@/utils/sendResponse"
 
 // Create user
 export const createUsers = async (req: Request, res: Response) => {

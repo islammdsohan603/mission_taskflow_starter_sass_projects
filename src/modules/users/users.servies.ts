@@ -1,8 +1,8 @@
-import * as userRepository from "./user.repository"
+import * as userRepository from "@/modules/users/user.repository"
 import type {
 	CreateUserInputType,
 	updateUserInputType,
-} from "./users.validation"
+} from "@/modules/users/users.validation"
 
 // Get all users
 export const getAllUsers = () => {

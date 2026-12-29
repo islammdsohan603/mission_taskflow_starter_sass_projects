@@ -1,6 +1,6 @@
 import { Router } from "express"
-import { validateRequest } from "../../middleware/validateRequest"
-import * as usersController from "./users.controller"
+import { validateRequest } from "@/middleware/validateRequest"
+import * as usersController from "@/modules/users/users.controller"
 
 import { createUserSchema, updateUserSchema } from "./users.validation"
 

@@ -1,9 +1,8 @@
 import cookieParser from "cookie-parser"
 import cors from "cors"
 import express, { type Request, type Response } from "express"
-
-import { globalErrorHandler } from "./error/globalErrorHandler"
-import { userRouter } from "./modules/users/users.route"
+import { globalErrorHandler } from "@/error/globalErrorHandler"
+import { userRouter } from "@/modules/users/users.route"
 
 export const app = express()
 
