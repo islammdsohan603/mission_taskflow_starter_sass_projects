@@ -27,5 +27,19 @@ export const relations = defineRelations(
 				optional: false,
 			}),
 		},
+		todos: {
+			user: r.one.users({
+				from: r.todos.userId,
+				to: r.users.id,
+				optional: false,
+			}),
+			tags: r.many.tags({
+				from: r.todos.id.through(r.todoTags.todoId),
+				to: r.tags.id.through(r.todoTags.tagId),
+			}),
+		},
+		tags: {
+			todos: r.many.todos(),
+		},
 	}),
 )
