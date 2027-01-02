@@ -19,6 +19,7 @@ export const relations = defineRelations(
 				from: r.users.id,
 				to: r.profiles.userId,
 			}),
+			todos: r.many.todos(),
 		},
 		profiles: {
 			user: r.one.users({
